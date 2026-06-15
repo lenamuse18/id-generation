@@ -1,0 +1,45 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:recordsdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+    hikari:
+      pool-name: H2Pool
+      maximum-pool-size: 20
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: false
+
+  h2:
+    console:
+      enabled: true
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+
+mysql:
+  datasource:
+    url: jdbc:mysql://localhost:3308/records_java_db
+    username: root
+    password: root1234
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+app:
+  csv-file-path: C:\Users\Elena Nsakie\Desktop\April.csv\April.csv
+  queue-name: records_queue
+  batch-size: 10000
+  flush-threshold: 100000
+  consumer-threads: 10
+  chunk-size: 10000
+  temp-dir: C:\temp\chunks
+
+logging:
+  level:
+    root: INFO
+    com.project.id_generator: DEBUG
